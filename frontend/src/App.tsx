@@ -15,6 +15,7 @@ import {
   AreaChart,
   CartesianGrid,
   ReferenceArea,
+  ReferenceLine,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -189,6 +190,19 @@ function App() {
     if (focus?.hourly_curve?.length) return focus.hourly_curve;
     return buildFallbackPayload({ city, time, duration, simulateStale: stale, pin }).grounds[0]?.hourly_curve ?? [];
   }, [focus, city, time, duration, stale, pin]);
+
+  const sliderGradient = useMemo(() => {
+    const aqiColor = (aqi: number) =>
+      aqi <= 100 ? '#10b981' : aqi <= 175 ? '#f59e0b' : aqi <= 225 ? '#f97316' : '#ef4444';
+    const stops: string[] = [];
+    for (let h = 5; h <= 21; h++) {
+      const pt = chart.find((p) => p.minute === h * 60);
+      const color = aqiColor(pt?.aqi ?? 160);
+      const pct = (((h - 5) / 16) * 100).toFixed(2);
+      stops.push(`${color} ${pct}%`);
+    }
+    return `linear-gradient(to right, ${stops.join(', ')})`;
+  }, [chart]);
 
   const start = parseTimeToMinutes(time);
   const end = start + duration;
@@ -365,6 +379,7 @@ function App() {
               min="300"
               max="1260"
               step="15"
+              style={{ background: sliderGradient }}
               value={Math.min(1260, Math.max(300, start))}
               onChange={(e) => setTime(minutesToTime(Number(e.target.value)))}
             />
@@ -418,7 +433,7 @@ function App() {
               <div className="chart-skeleton" />
             ) : (
               <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={chart} margin={{ top: 14, right: 8, left: -24, bottom: 0 }}>
+                <AreaChart data={chart} margin={{ top: 14, right: 12, left: -16, bottom: 0 }}>
                   <defs>
                     <linearGradient id="aqiFill" x1="0" y1="0" x2="0" y2="1">
                       <stop offset="0%" stopColor="#36a77c" stopOpacity={0.22} />
@@ -437,7 +452,13 @@ function App() {
                     tick={{ fill: '#89958e', fontSize: 10 }}
                     dy={9}
                   />
-                  <YAxis axisLine={false} tickLine={false} tick={{ fill: '#a1aaa5', fontSize: 10 }} />
+                  <YAxis
+                    ticks={[0, 100, 200, 300]}
+                    domain={[0, (dataMax: number) => Math.max(300, Math.ceil(dataMax / 50) * 50)]}
+                    axisLine={false}
+                    tickLine={false}
+                    tick={{ fill: '#a1aaa5', fontSize: 10 }}
+                  />
                   <Tooltip
                     contentStyle={{ border: '1px solid #e3eae5', borderRadius: 12 }}
                     labelFormatter={(v) => `Time: ${minutesToTime(Number(v))}`}
@@ -450,6 +471,27 @@ function App() {
                     fillOpacity={0.18}
                     stroke="#23825f"
                     strokeOpacity={0.45}
+                  />
+                  <ReferenceLine
+                    y={50}
+                    stroke="#10b981"
+                    strokeDasharray="4 4"
+                    strokeOpacity={0.75}
+                    label={{ value: 'Good (50)', position: 'insideBottomRight', fill: '#059669', fontSize: 10, fontWeight: 600 }}
+                  />
+                  <ReferenceLine
+                    y={100}
+                    stroke="#f59e0b"
+                    strokeDasharray="4 4"
+                    strokeOpacity={0.8}
+                    label={{ value: 'Moderate (100)', position: 'insideBottomRight', fill: '#d97706', fontSize: 10, fontWeight: 600 }}
+                  />
+                  <ReferenceLine
+                    y={200}
+                    stroke="#ef4444"
+                    strokeDasharray="4 4"
+                    strokeOpacity={0.8}
+                    label={{ value: 'Poor (200)', position: 'insideTopRight', fill: '#dc2626', fontSize: 10, fontWeight: 600 }}
                   />
                   <Area
                     type="monotone"
