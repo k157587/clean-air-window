@@ -107,7 +107,7 @@ curl "http://127.0.0.1:3000/grounds?city=Jaipur&time=16:30&duration=120&simulate
 Update `frontend/.env` with your deployed API Gateway endpoint:
 
 ```env
-VITE_API_URL=https://<api-id>.execute-api.<region>.amazonaws.com
+VITE_API_URL=https://clean-air-window.amplify.app/
 ```
 
 Deploy the backend stack with SAM:
