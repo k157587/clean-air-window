@@ -217,6 +217,7 @@ def get_station_readings(simulate_stale=False):
 
 
 def haversine_km(lat1, lon1, lat2, lon2):
+    lat1, lon1, lat2, lon2 = float(lat1), float(lon1), float(lat2), float(lon2)
     r = 6371.0
     p1, p2 = math.radians(lat1), math.radians(lat2)
     dp, dl = math.radians(lat2-lat1), math.radians(lon2-lon1)
@@ -259,7 +260,7 @@ def score_ground_with_fallback(ground, st, now):
     updated=st.get("updated_at",now)
     if isinstance(updated,str): updated=datetime.fromisoformat(updated)
     age=int(max(0,(now-updated).total_seconds()/60))
-    dist=haversine_km(ground["lat"],ground["lon"],float(st["lat"]),float(st["lon"]))
+    dist=haversine_km(float(ground["lat"]),float(ground["lon"]),float(st["lat"]),float(st["lon"]))
     station={"station_id":st["station_id"],"name":st["name"],"lat":float(st["lat"]),"lon":float(st["lon"]),"distance_km":round(dist,2),"age_minutes":age,"raw_aqi":int(st["aqi"]),"weight_share":100.0}
     return {"ground_id":ground["id"],"name":ground["name"],"lat":ground["lat"],"lon":ground["lon"],"estimated_aqi":int(st["aqi"]),"confidence_pct":15,"confidence_label":"Low","closest_station":st["name"],"closest_distance_km":round(dist,2),"closest_age_minutes":age,"stations_used":[station]}
 
