@@ -1,0 +1,23 @@
+# AWS SAM build & local artifacts
+.aws-sam/
+**/.aws-sam/
+
+# Node / Vite frontend dependencies & build outputs
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+*.tsbuildinfo
+*.local
+
+# Python / Lambda cache
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Logs & OS files
+*.log
+.DS_Store
