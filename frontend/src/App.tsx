@@ -27,11 +27,9 @@ import {
   ArrowDownRight,
   ChevronDown,
   ChevronUp,
-  CloudFog,
   Crosshair,
   MapPin,
   Radio,
-  RefreshCw,
   Search,
   ShieldCheck,
   Wind,
@@ -104,11 +102,9 @@ function App() {
   const [data, setData] = useState<Payload | null>(null);
   const [live, setLive] = useState(false);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
   const [selected, setSelected] = useState('');
   const [expanded, setExpanded] = useState<string[]>([]);
   const [pin, setPin] = useState<[number, number] | null>(null);
-  const [retry, setRetry] = useState(0);
 
   useEffect(() => {
     let alive = true;
@@ -116,7 +112,6 @@ function App() {
 
     async function load() {
       setLoading(true);
-      setError('');
       try {
         const base = (import.meta.env.VITE_API_URL || 'http://127.0.0.1:3000').replace(/\/$/, '');
         const query = new URLSearchParams({
@@ -163,7 +158,6 @@ function App() {
         const localData = buildFallbackPayload({ city, time, duration, simulateStale: stale, pin });
         setData(localData);
         setLive(false);
-        setError('Backend unavailable — using interactive local simulation. Start SAM API for live cloud data.');
         setSelected((current) =>
           pin
             ? 'custom_pin'
@@ -181,7 +175,7 @@ function App() {
       alive = false;
       controller.abort();
     };
-  }, [city, time, duration, stale, pin, retry]);
+  }, [city, time, duration, stale, pin]);
 
   const grounds = data?.grounds ?? [];
   const focus = grounds.find((g) => g.ground_id === selected) ?? grounds[0];
@@ -257,10 +251,6 @@ function App() {
           </div>
         </div>
         <div className="header-controls">
-          <div className={`api-pill ${live ? 'is-live' : 'is-demo'}`}>
-            <span className="status-dot" />
-            {live ? 'LIVE API' : 'LOCAL SIM'}
-          </div>
           <button
             className={`toggle-wrap ${stale ? 'active' : ''}`}
             onClick={() => setStale((v) => !v)}
@@ -288,16 +278,6 @@ function App() {
               reflect reduced freshness.
             </span>
           </div>
-        </div>
-      )}
-
-      {error && (
-        <div className="demo-banner">
-          <CloudFog size={16} />
-          <span>{error}</span>
-          <button onClick={() => setRetry((v) => v + 1)}>
-            <RefreshCw size={13} /> Retry
-          </button>
         </div>
       )}
 
