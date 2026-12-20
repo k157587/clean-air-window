@@ -1,8 +1,8 @@
-# Clear Air Window
+# Clean Air Window
 
 **Spatial-Temporal Air Quality & Practice Scheduler** for campus and club cricket during winter smog.
 
-Clear Air Window estimates air quality at cricket grounds using Inverse Distance Weighting (IDW) combined with exponential time-decay on sensor freshness, models a continuous 24-hour diurnal smog curve, and helps captains pick the cleanest practice window and ground.
+Clean Air Window estimates air quality at cricket grounds using Inverse Distance Weighting (IDW) combined with exponential time-decay on sensor freshness, models a continuous 24-hour diurnal smog curve, and helps captains pick the cleanest practice window and ground.
 
 ---
 

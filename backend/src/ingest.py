@@ -1,4 +1,4 @@
-"""Ground discovery and air-quality scoring for Clear Air Window."""
+"""Ground discovery and air-quality scoring for Clean Air Window."""
 import json
 import math
 import logging

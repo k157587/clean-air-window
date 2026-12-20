@@ -246,7 +246,7 @@ function App() {
             <Wind size={21} />
           </div>
           <div>
-            <div className="brand-title">Clear Air Window</div>
+            <div className="brand-title">Clean Air Window</div>
             <div className="brand-sub">Spatial-Temporal Air Quality &amp; Practice Scheduler</div>
           </div>
         </div>
@@ -712,7 +712,7 @@ function App() {
             <span className="footer-logo">
               <Wind size={15} />
             </span>
-            <b>Clear Air Window</b>
+            <b>Clean Air Window</b>
             <span>Campus cricket, with a clearer view.</span>
           </div>
           <span>Air quality estimates are for scheduling guidance.</span>
